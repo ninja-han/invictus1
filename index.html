@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invictus One 輕量無線吸塵器</title>
+    <style>
+        /* 重置預設邊距，確保滿版無縫隙 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f5f7; /* 電腦版兩側留白時的柔和底色 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 0; /* 消除圖片之間的預設行高空隙 */
+        }
+
+        /* 響應式主容器 */
+        .lp-container {
+            width: 100%;
+            max-width: 800px; /* 電腦版最大寬度限制，維持最佳閱讀與視覺比例 (可依切圖原始寬度調整，如 750px 或 1000px) */
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 圖片自適應設定 */
+        .lp-container img {
+            width: 100%;
+            height: auto;
+            display: block; /* 關鍵：消除圖片底部預設的 4px 空白 */
+            border: 0;
+        }
+
+        /* 回到頂部懸浮按鈕 (提升長網頁瀏覽體驗) */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            background-color: rgba(20, 40, 75, 0.85);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            line-height: 44px;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: rgba(20, 40, 75, 1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="lp-container">
+        <!-- 
+            請依據您實際的 3 張 GIF 編號，將對應圖片的副檔名改為 .gif 
+            （依設計稿目測，GIF 大約位於第 3、6、8、10 區段附近，請依實際切圖編號修改）
+        -->
+        <img src="images/invictus01.jpg" alt="Invictus One 吸塵器介紹 01">
+        <img src="images/invictus02.jpg" alt="Invictus One 吸塵器介紹 02">
+        <img src="images/invictus03.gif" alt="Invictus One 動態展示 03" loading="lazy">
+        <img src="images/invictus04.jpg" alt="Invictus One 吸塵器介紹 04" loading="lazy">
+        <img src="images/invictus05.jpg" alt="Invictus One 吸塵器介紹 05" loading="lazy">
+        <img src="images/invictus06.gif" alt="Invictus One 強勁吸力動態展示 06" loading="lazy">
+        <img src="images/invictus07.jpg" alt="Invictus One 吸塵器介紹 07" loading="lazy">
+        <img src="images/invictus08.gif" alt="Invictus One 清潔動態展示 08" loading="lazy">
+        <img src="images/invictus09.jpg" alt="Invictus One 吸塵器介紹 09" loading="lazy">
+        <img src="images/invictus10.jpg" alt="Invictus One 吸塵器介紹 10" loading="lazy">
+        <img src="images/invictus11.jpg" alt="Invictus One 吸塵器介紹 11" loading="lazy">
+        <img src="images/invictus12.jpg" alt="Invictus One 吸塵器介紹 12" loading="lazy">
+        <img src="images/invictus13.jpg" alt="Invictus One 吸塵器介紹 13" loading="lazy">
+        <img src="images/invictus14.jpg" alt="Invictus One 吸塵器介紹 14" loading="lazy">
+        <img src="images/invictus15.jpg" alt="Invictus One 吸塵器介紹 15" loading="lazy">
+        <img src="images/invictus16.jpg" alt="Invictus One 吸塵器介紹 16" loading="lazy">
+        <img src="images/invictus17.jpg" alt="Invictus One 吸塵器介紹 17" loading="lazy">
+        <img src="images/invictus18.jpg" alt="Invictus One 吸塵器介紹 18" loading="lazy">
+        <img src="images/invictus19.jpg" alt="Invictus One 吸塵器介紹 19" loading="lazy">
+        <img src="images/invictus20.jpg" alt="Invictus One 吸塵器介紹 20" loading="lazy">
+        <img src="images/invictus21.jpg" alt="Invictus One 吸塵器產品規格 21" loading="lazy">
+    </main>
+
+    <!-- 回到頂部按鈕 -->
+    <button class="back-to-top" id="backToTop" title="回到頂部" aria-label="回到頂部">▲</button>
+
+    <script>
+        // 1. 自動副檔名容錯機制：若 .jpg 載入失敗，自動嘗試載入 .png 或 .gif
+        document.querySelectorAll('.lp-container img').forEach(img => {
+            img.addEventListener('error', function() {
+                if (this.src.endsWith('.jpg')) {
+                    this.src = this.src.replace('.jpg', '.png');
+                } else if (this.src.endsWith('.png')) {
+                    this.src = this.src.replace('.png', '.gif');
+                }
+            }, { once: false });
+        });
+
+        // 2. 回到頂部按鈕顯示與點擊平滑捲動
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
